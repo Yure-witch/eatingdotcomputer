@@ -77,6 +77,15 @@ export const archive = {
 					school: 'The Cooper Union',
 					current: true,
 					materials: [],
+					// No names: who made each one is in the private PEOPLE.md.
+					highlights: [
+						{
+							title: 'Palit',
+							about:
+								'A macOS menu bar tool for taking colors from anything on screen and keeping each one with where it came from. One of five finalist teams, out of 159 entries, in the Silicon Valley School of Design’s 2026 national student design competition, flown to New York for a crit with industry designers.',
+							url: 'https://noahohstudio.github.io/Palit/'
+						}
+					],
 					// Copied from the Fall 2026 roster on 2026-11-18 (approved members,
 					// minus the TA and shadowbanned accounts).
 					students: [

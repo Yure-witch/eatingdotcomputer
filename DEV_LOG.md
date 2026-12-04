@@ -4,6 +4,16 @@ This document is a running record of what has been attempted, what is in progres
 
 ---
 
+### 2026-12-04 — Archive: first Fall 2026 highlight (Palit)
+- **Status**: `attempted`
+- Palit, a color-picking menu bar tool made for the class by two students, was
+  one of five finalists (159 entries) in the Silicon Valley School of Design's
+  2026 student design competition (sponsored by Clay and DoorDash), with a
+  recorded crit in NYC. Listed under Fall 2026 "Selected work" without names,
+  per the archive rule; who made it is in the private teaching-archive.
+
+---
+
 ### 2026-11-26 — Archive: guest decks play in the app, videos included
 - **Status**: `attempted`
 - **Asked (user)**: convert the decks' videos and make a viewer so guest decks
