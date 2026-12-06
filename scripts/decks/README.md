@@ -17,6 +17,9 @@ Work in a scratch folder per deck (`<deckdir>`). Run the Python scripts with
 3. `python3 -I scripts/decks/build-deck.py <deckdir> "<title>"`: writes
    `<deckdir>/out/` (deck.json, `s/` slides, `t/` thumbnails, `m/` media).
    Videos become H.264 MP4 capped at 1080p and 8 Mbps; GIFs silent looping MP4s.
+   Sound is leveled to about -18 dB and Keynote's own movie volume is ignored
+   (presenters turn clips down to talk over them). Tracks of digital silence,
+   common in screen recordings, are marked silent so the viewer shows no sound controls.
 4. Things drawn above a video (a label over a screen recording) would end up
    under it. Find them:
    `osascript scripts/decks/zorder.applescript <deckdir>/src.key > <deckdir>/zorder.tsv`

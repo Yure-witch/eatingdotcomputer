@@ -104,7 +104,7 @@ export const archive = {
 					auditors: [],
 					tas: ['Ani V.'],
 					guestLecturers: [
-						'Char Stiles',
+						{ name: 'Char Stiles', note: 'creative_code_general.zip' },
 						// Char's, Diego's, Mason's and Clarence's materials are members-only:
 						// $lib/server/archive-members.js.
 						{ name: 'Diego Herrera', note: 'Surviving Apocalypse: On Raving, Cyborgs, and The Underground' },

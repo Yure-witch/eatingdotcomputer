@@ -4,6 +4,22 @@ This document is a running record of what has been attempted, what is in progres
 
 ---
 
+### 2026-12-06 — Deck viewer: sound you can hear; Char's talk named
+- **Status**: `attempted`
+- **Reported (user)**: no audio in the viewer.
+- **Cause**: the viewer played sound (checked in Chrome on Diego's slide 12), but
+  Char's deck had little to hear: 7 of its 17 "sound" videos carry a track of
+  digital silence (screen recordings), and the clips with real sound kept
+  Keynote's in-room volumes (4–21%). One of Diego's 2025 videos was silent too.
+- **Fix**: deck.json in R2 updated in place: silent tracks marked silent (no
+  sound controls), real tracks leveled to about -18 dB instead of Keynote's
+  volume (Char's slides 24, 52 and 61 now full, 9 at 67%, 58 down to 30%).
+  `scripts/decks/build-deck.py` now does this for new decks.
+- **Char's talk** is called "creative_code_general.zip" on the public archive
+  (user, 2026-12-06), and the PDF downloads as creative_code_general.pdf.
+
+---
+
 ### 2026-12-04 — Archive: first Fall 2026 highlight (Palit)
 - **Status**: `attempted`
 - Palit, a color-picking menu bar tool made for the class by two students, was

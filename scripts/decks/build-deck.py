@@ -144,6 +144,27 @@ def encode_video(src, dst, gif, mute=False):
     return a is not None and not gif and not mute
 
 
+def loudness(path):
+    """(mean, max) dB of a file's audio, or None if it has none."""
+    r = subprocess.run(['ffmpeg', '-v', 'info', '-i', path, '-vn', '-af', 'volumedetect', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    mean = re.search(r'mean_volume: (\S+) dB', r.stderr)
+    peak = re.search(r'max_volume: (\S+) dB', r.stderr)
+    return (float(mean.group(1)), float(peak.group(1))) if mean and peak else None
+
+
+def level(path):
+    """How loud to play a file in the viewer: None if it's silent (screen
+    recordings often carry a track of digital silence), else a volume that
+    brings its average to about -18 dB. Keynote's own movie volume is ignored
+    (except 0): presenters turn clips down to talk over them, which makes them
+    inaudible when you watch on your own."""
+    l = loudness(path)
+    if l is None or l[1] < -50:
+        return None
+    return min(1.0, 10 ** ((-18 - l[0]) / 20))
+
+
 def encode_audio(src, dst):
     if src.lower().endswith('.mp3'):
         shutil.copyfile(src, dst)
@@ -172,6 +193,7 @@ for i, (s, png) in enumerate(zip(slides, pngs), 1):
             print(f'  slide {i}: {m["file"]} -> {name}', flush=True)
             done[src] = (name, encode_video(src, f'{out}/{name}', gif, m['volume'] == 0))
         name, sound = done[src]
+        vol = level(f'{out}/{name}') if sound else None
         x, y, rot = m['x'], m['y'], m['rot']
         if rot and zf:
             # Keynote: rotation is counter-clockwise and the position is the
@@ -188,10 +210,10 @@ for i, (s, png) in enumerate(zip(slides, pngs), 1):
             item['fit'] = 'contain'  # Slides letterboxes a video in its frame; Keynote frames fit the video
         if m['loop'] or gif:
             item['loop'] = True
-        if sound and m['volume'] < 100:
-            item['volume'] = m['volume'] / 100
-        if not sound:
+        if vol is None:
             item['silent'] = True
+        elif vol < 0.95:
+            item['volume'] = round(vol, 2)
         if m['rot']:
             item['rot'] = m['rot']
         if any(m['crop']):
@@ -213,8 +235,9 @@ for i, (s, png) in enumerate(zip(slides, pngs), 1):
         item = {'src': done[src][0]}
         if a['loop']:
             item['loop'] = True
-        if a['volume'] < 100:
-            item['volume'] = a['volume'] / 100
+        vol = level(f'{out}/{done[src][0]}')
+        if vol is not None and vol < 0.95:
+            item['volume'] = round(vol, 2)
         audio.append(item)
     if audio:
         slide['audio'] = audio

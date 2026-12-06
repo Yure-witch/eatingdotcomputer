@@ -43,7 +43,7 @@ export const MEMBER_WORK = {
 	'Fall 2026': {
 		guestLecturers: {
 			'Char Stiles': [
-				{ label: 'Slides', deck: 'char-stiles-lecture', pdf: 'char-stiles-lecture.pdf', title: 'Char Stiles lecture' }
+				{ label: 'Slides', deck: 'char-stiles-lecture', pdf: 'char-stiles-lecture.pdf', title: 'creative_code_general' }
 			],
 			'Diego Herrera': [
 				{ label: 'Slides', deck: 'surviving-apocalypse', pdf: 'surviving-apocalypse.pdf', title: 'Surviving Apocalypse' },
