@@ -43,6 +43,7 @@ const STATIC_EXT = /\.(?:woff2?|ttf|otf|png|jpe?g|gif|webp|svg|ico|wasm|bin)$/;
 function isCacheableStatic(pathname) {
 	// Never cache anything session-scoped or deploy-scoped.
 	if (pathname.startsWith('/api/')) return false;
+	if (pathname.startsWith('/app/years/private/')) return false; // instructor-only bundles
 	if (pathname.endsWith('/__data.json')) return false;
 	if (pathname === '/_app/version.json') return false; // the update watchdog's probe
 	// Content-hashed build output: safe forever, by construction.
