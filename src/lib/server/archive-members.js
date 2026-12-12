@@ -63,6 +63,9 @@ export const MEMBER_WORK = {
 					pdf: 'coding-yourself-into-existence.pdf',
 					title: 'Coding Yourself into Existence'
 				}
+			],
+			'Perrin Anto': [
+				{ label: 'Slides', deck: 'humanity-led-ai', pdf: 'humanity-led-ai.pdf', title: 'Humanity-Led AI' }
 			]
 		}
 	}

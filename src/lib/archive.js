@@ -105,13 +105,13 @@ export const archive = {
 					tas: ['Ani V.'],
 					guestLecturers: [
 						{ name: 'Char Stiles', note: 'creative_code_general.zip' },
-						// Char's, Diego's, Mason's and Clarence's materials are members-only:
+						// Char's, Diego's, Mason's, Clarence's and Perrin's materials are members-only:
 						// $lib/server/archive-members.js.
 						{ name: 'Diego Herrera', note: 'Surviving Apocalypse: On Raving, Cyborgs, and The Underground' },
 						{ name: 'Mason Webb', note: 'The String' },
 						{ name: 'Clarence Kwan', note: 'Coding Yourself into Existence' },
 						{ name: 'Yeji Kim', note: 'Upcoming' },
-						{ name: 'Perrin Anto', note: 'Upcoming' }
+						{ name: 'Perrin Anto', note: 'Humanity-Led AI' }
 					],
 					guestCritics: ['Fabio Suarez', { name: 'Perrin Anto', note: 'Upcoming' }],
 					guests: [],
