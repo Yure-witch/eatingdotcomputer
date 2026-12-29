@@ -44,6 +44,7 @@ function isCacheableStatic(pathname) {
 	// Never cache anything session-scoped or deploy-scoped.
 	if (pathname.startsWith('/api/')) return false;
 	if (pathname.startsWith('/app/years/private/')) return false; // instructor-only bundles
+	if (pathname.startsWith('/showcase/')) return false; // replaced in R2 without a deploy
 	if (pathname.endsWith('/__data.json')) return false;
 	if (pathname === '/_app/version.json') return false; // the update watchdog's probe
 	// Content-hashed build output: safe forever, by construction.
